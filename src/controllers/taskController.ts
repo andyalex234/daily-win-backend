@@ -32,7 +32,10 @@ export const taskController = {
 
       res.status(201).json(task);
     } catch (error) {
-      console.error("Error creating task:", error);
+      console.error("[ERROR] Failed to create task:", error instanceof Error ? error.message : error);
+      if (error instanceof Error && error.stack) {
+        console.error("[ERROR] Stack trace:", error.stack);
+      }
       res.status(500).json({ error: "Failed to create task" });
     }
   },
@@ -59,7 +62,10 @@ export const taskController = {
       const result = await taskService.getTasks(params);
       res.json(result);
     } catch (error) {
-      console.error("Error fetching tasks:", error);
+      console.error("[ERROR] Failed to fetch tasks:", error instanceof Error ? error.message : error);
+      if (error instanceof Error && error.stack) {
+        console.error("[ERROR] Stack trace:", error.stack);
+      }
       res.status(500).json({ error: "Failed to fetch tasks" });
     }
   },
