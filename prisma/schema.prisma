@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Tag {
+  MEETING        @map("Meeting")
+  REVIEW         @map("Review")
+  MARKETING      @map("Marketing")
+  DESIGN_PROJECT @map("Design project")
+}
+
+enum Priority {
+  HIGH   @map("High")
+  MEDIUM @map("Medium")
+  LOW    @map("Low")
+  NONE   @map("None")
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  tag         Tag
+  priority    Priority
+  time        String
+  date        String
+  createdAt   DateTime @default(now())
+
+  @@index([date, time])
+  @@index([tag])
+  @@index([priority])
+}
